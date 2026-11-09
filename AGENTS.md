@@ -6,7 +6,7 @@ file is fixed in the same change.
 
 ## Scope
 
-The static Astro landing of Kairo (provisional name). Status: documentation
+The static Astro landing of Kairo. Status: documentation
 phase, no application code yet.
 
 ## Before any change
@@ -29,7 +29,8 @@ Read `kairo-docs/docs/VARIABLES.md`, `kairo-docs/docs/product/overview.md`,
    requires.
 5. Product name from `PUBLIC_APP_NAME`, never hardcoded.
 6. Do not invent final copy or visual design; follow
-   `docs/content-structure.md` and ask for the rest.
+   `docs/content-structure.md` and ask for the rest. No pricing anywhere;
+   the conversion paths are the waitlist and the WhatsApp contact.
 7. Conventional Commits with a mandatory scope, branch
    `<type>/<short-kebab-case-description>` from `dev`, one PR per task into
    `dev`. Full flow: `.claude/shared-git-flow.md`.

@@ -16,7 +16,7 @@ Last updated: 09-11-2026
 
 - `Organization` for `COMPANY_NAME` on every page.
 - `SoftwareApplication` (category health and fitness or productivity,
-  operating system "Web", offers only once pricing is decided) on the home
+  operating system "Web", no `offers` until pricing is decided) on the home
   page.
 - `FAQPage` built from the same data as the visible FAQ.
 - `BreadcrumbList` on legal pages.

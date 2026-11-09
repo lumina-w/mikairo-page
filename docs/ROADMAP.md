@@ -15,8 +15,11 @@ its own.
 - [ ] Repository setup: `dev` and `stg`, branch protection, `@lumina-w/dev-standards`, CI callers (`shared-ci-astro.yml`, pnpm audit, gitleaks, Lighthouse, commitlint, PR title, base validation)
 - [ ] Astro skeleton with the `terracore-page` stack, localized routes, tokens
 - [ ] Vercel project (production from `main`, preview from `stg`), `vercel.json` with headers and CSP
+- [ ] Visual design delivered by the owner (blocks every item below)
 - [ ] Home page sections of `docs/content-structure.md`, with final copy from the owner
-- [ ] Legal pages in both languages, reviewed by a lawyer (MVP item 15)
+- [ ] Waitlist form and `api/waitlist.ts`, with `kairo` added to the shared `public.leads` table
+- [ ] WhatsApp contact link and floating button with the prefilled message
+- [ ] Legal pages in both languages from standard templates (MVP item 15)
 - [ ] SEO: metadata, JSON-LD, sitemap, robots, llms.txt
 - [ ] Unit, E2E and Lighthouse checks green
 

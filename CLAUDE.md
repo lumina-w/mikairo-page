@@ -1,19 +1,19 @@
 # CLAUDE.md
 
 Guidance for Claude Code when working in `kairo-page`, the Astro landing of
-Kairo (provisional name) by Lúmina W. `AGENTS.md` carries the same rules in a
+Kairo by Lúmina W. `AGENTS.md` carries the same rules in a
 generic form; the two never contradict each other. This file wins over
 `~/.claude/CLAUDE.md` where they overlap.
 
 ## Status
 
 Documentation phase: there is no application code yet. Until the owner opens
-the build phase, the only valid changes here are documentation and repository
-configuration.
+the build phase and delivers the visual design, the only valid changes here
+are documentation and repository configuration.
 
 ## Read before acting
 
-1. `kairo-docs/docs/VARIABLES.md` (provisional name, domain TBD).
+1. `kairo-docs/docs/VARIABLES.md` (name, domains, WhatsApp contact).
 2. `kairo-docs/docs/product/overview.md` and `mvp-scope.md`: the landing only
    promises what the MVP does.
 3. `kairo-docs/docs/privacy/privacy-requirements.md` for the legal pages.
@@ -22,9 +22,11 @@ configuration.
 
 ## Scope
 
-- Static pages, legal pages, SEO assets, landing translations.
-- Never: application code, calls to the Kairo API, storage of personal data,
-  product-wide documentation (that is `kairo-docs`).
+- Static pages, legal pages, SEO assets, landing translations, the waitlist
+  Vercel Function and the WhatsApp contact link.
+- Never: application code of the PWA, calls to the Kairo API, personal data
+  beyond the waitlist entry, pricing, product-wide documentation (that is
+  `kairo-docs`).
 
 ## Rules
 
@@ -89,6 +91,8 @@ passing locally and in CI.
 
 <!-- shared-git-flow:end -->
 
-`@lumina-w/dev-standards` and the `lumina-w/agents` callers are adopted as in
-the TerraCore repositories but not installed or wired yet; see
-`CONTRIBUTING.md`.
+`.commitlintrc.json` extends `@lumina-w/dev-standards/commitlint` and the
+shared flow callers of `lumina-w/agents` live in `.github/workflows/`,
+byte-identical to the other Lúmina W repos. Local hooks: run
+`bash <path to dev-standards>/setup.sh` once per clone. GitHub settings that
+are still pending: `CONTRIBUTING.md`.

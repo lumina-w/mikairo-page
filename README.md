@@ -1,21 +1,26 @@
 # kairo-page
 
-Public landing page of **Kairo** (provisional name), the habit tracking PWA by
+Public landing page of **Kairo**, the habit tracking PWA by
 Lúmina W.
 
 Last updated: 09-11-2026
 
 **Status: Documentation phase, no application code yet.** No Astro project,
 page, component or style exists in this repository. The documentation below
-describes what will be built, MVP only.
+describes what will be built, MVP only. The build starts when the owner
+delivers the visual design.
 
 ## Role within Kairo
 
 - Explains the product, answers objections (offline, calendar, privacy, iOS
-  limits) and sends visitors to sign up in the PWA.
+  limits) and collects a waitlist; the app is not open to the public yet.
+- Offers a WhatsApp contact with Lúmina W with a prefilled message.
+- No pricing until the owner decides it.
 - Hosts the legal pages: privacy policy and Habeas Data authorization (Law
   1581 of 2012, GDPR-ready) and terms of service, in Spanish and English.
-- Never calls the Kairo API and never stores user data.
+- Never calls the Kairo API. The only personal data it handles is the waitlist
+  entry (name, email, consent), stored by a Vercel Function in the shared
+  Lúmina W leads table.
 
 ## Stack
 
@@ -30,7 +35,7 @@ Same stack as the TerraCore landing (`terracore-page`), by decision:
 | Language | TypeScript |
 | Package manager | pnpm, Node version pinned in `.nvmrc` and `engines` |
 | Tests | Vitest (unit), Playwright (E2E), Lighthouse CI |
-| Hosting | Vercel, static build, security headers and CSP in `vercel.json` |
+| Hosting | Vercel, static build plus a Vercel Function for the waitlist, security headers and CSP in `vercel.json` |
 
 ## Documentation
 
@@ -47,7 +52,7 @@ Landing-specific documents only. Everything product-wide is in
 | [`docs/checkpoints/`](docs/checkpoints/) | Landing part of each dated checkpoint |
 | [`docs/adr/`](docs/adr/) | Index of the ADRs that affect this repository |
 
-Undecided values (name, domain, support email): `kairo-docs/docs/VARIABLES.md`.
+Product-wide values (name, domains, contact, WhatsApp): `kairo-docs/docs/VARIABLES.md`.
 
 ## Working here
 
