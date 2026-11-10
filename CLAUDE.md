@@ -71,7 +71,7 @@ owner.
 | Typecheck | `pnpm run typecheck` (astro check) |
 | Lint | `pnpm run lint` |
 | Format check | `pnpm run format:check` |
-| Unit tests | `pnpm run test` (Vitest) |
+| Unit tests | `pnpm run test` (Vitest); `pnpm run test:coverage` in CI |
 | E2E | `pnpm run test:e2e` (Playwright, builds with a test GA id so the cookie banner shows) |
 
 CI runs them through the shared workflow `shared-ci-astro.yml`.
