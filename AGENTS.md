@@ -6,8 +6,8 @@ file is fixed in the same change.
 
 ## Scope
 
-The static Astro landing of Kairo. Status: documentation
-phase, no application code yet.
+The static Astro landing of Kairo. Status: build phase, built from the
+owner's design.
 
 ## Before any change
 
@@ -22,15 +22,17 @@ Read `kairo-docs/docs/VARIABLES.md`, `kairo-docs/docs/product/overview.md`,
    later.
 2. English in everything committed; page copy in `es` and `en`; no em dashes
    anywhere, no emojis.
-3. Same stack as `terracore-page`: Astro static, Tailwind v3, vanilla
+3. Same stack as `terracore-page` except Tailwind and astro-icon: Astro
+   static, scoped CSS on design tokens, atomic design components, vanilla
    JavaScript, pnpm, Vitest, Playwright, Vercel.
 4. Only `PUBLIC_*` variables in the client; the CSP in `vercel.json` changes
    with any new origin; no tracking without the consent the privacy policy
    requires.
 5. Product name from `PUBLIC_APP_NAME`, never hardcoded.
-6. Do not invent final copy or visual design; follow
-   `docs/content-structure.md` and ask for the rest. No pricing anywhere;
-   the conversion paths are the waitlist and the WhatsApp contact.
+6. Do not invent final copy or visual design; follow the owner's design and
+   `docs/content-structure.md`, and ask for the rest. No concrete prices; the
+   conversion paths are the external waitlist form and the WhatsApp
+   contact.
 7. Conventional Commits with a mandatory scope, branch
    `<type>/<short-kebab-case-description>` from `dev`, one PR per task into
    `dev`. Full flow: `.claude/shared-git-flow.md`.

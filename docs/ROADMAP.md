@@ -1,6 +1,6 @@
 # Roadmap (kairo-page)
 
-Last updated: 09-11-2026
+Last updated: 10-11-2026
 
 > **No Phase 2 work starts until every MVP item is complete.**
 
@@ -13,15 +13,15 @@ its own.
 ## MVP (landing deliverables)
 
 - [ ] Repository setup: `dev` and `stg`, branch protection, `@lumina-w/dev-standards`, CI callers (`shared-ci-astro.yml`, pnpm audit, gitleaks, Lighthouse, commitlint, PR title, base validation)
-- [ ] Astro skeleton with the `terracore-page` stack, localized routes, tokens
+- [x] Astro skeleton with the `terracore-page` stack (without Tailwind), localized routes, tokens
 - [ ] Vercel project (production from `main`, preview from `stg`), `vercel.json` with headers and CSP
-- [ ] Visual design delivered by the owner (blocks every item below)
-- [ ] Home page sections of `docs/content-structure.md`, with final copy from the owner
-- [ ] Waitlist form and `api/waitlist.ts`, with `kairo` added to the shared `public.leads` table
-- [ ] WhatsApp contact link and floating button with the prefilled message
-- [ ] Legal pages in both languages from standard templates (MVP item 15)
-- [ ] SEO: metadata, JSON-LD, sitemap, robots, llms.txt
-- [ ] Unit, E2E and Lighthouse checks green
+- [x] Visual design delivered by the owner
+- [x] Home page sections of `docs/content-structure.md`, with final copy from the owner
+- [x] Waitlist: external Google Form linked from every CTA (the design replaced `api/waitlist.ts`)
+- [x] WhatsApp contact link with the prefilled message (footer, as in the design)
+- [ ] Legal pages in both languages from standard templates (MVP item 15): built; NIT, effective date and legal review pending
+- [x] SEO: metadata, JSON-LD, sitemap, robots, llms.txt
+- [ ] Unit, E2E and Lighthouse checks green: unit and E2E green locally; Lighthouse pending in CI
 
 ## Phase 2 and later
 

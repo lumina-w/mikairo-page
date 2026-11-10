@@ -1,68 +1,51 @@
 # Content structure
 
-Last updated: 09-11-2026
+Last updated: 10-11-2026
 
-Sections of the landing in order, and the goal of each one. No final copy and
-no visual design: both come from the owner, and the landing is not built until
-the visual design is delivered. Every claim must be true of the MVP
-(`kairo-docs/docs/product/mvp-scope.md`); nothing from Phase 2 or later appears
-as available. Each section exists in `es` and `en`.
+Sections of the landing in order, as the owner's design defines them. The
+final copy lives in `src/content/es.ts` and `src/content/en.ts`. Every claim
+must be true of the MVP (`kairo-docs/docs/product/mvp-scope.md`); the only
+future feature shown is labeled "coming soon". Each section exists in `es`
+and `en`.
 
-The landing has two conversion paths and no pricing:
+The landing has two conversion paths:
 
-- **Waitlist form**: the primary action on the page. The app is not open to the
-  public yet, so there is no sign-up link.
-- **WhatsApp contact**: a link to the Lúmina W WhatsApp (`CONTACT_WHATSAPP`)
-  with a prefilled message (`WHATSAPP_DEFAULT_MESSAGE`: "Quiero saber más sobre
-  Kairo" / "I want to know more about Kairo"), as a floating button on every
-  page and in the contact section.
+- **Waitlist form**: an external Google Form opened in a new tab by every
+  CTA (`PUBLIC_WAITLIST_URL`). The app is not open to the public yet.
+- **WhatsApp contact**: a footer link to the Lúmina W WhatsApp
+  (`CONTACT_WHATSAPP`) with a localized prefilled message.
 
-Prices, plans and "free" claims do not appear anywhere until the owner decides
-pricing.
+No concrete prices appear. The design mentions an early access and a special
+launch price for the waitlist, and the FAQ says plans are being defined.
 
 ## Home page
 
-| # | Section | Goal | Content it must cover | Primary action |
+| # | Section | Anchor (es / en) | Content | Primary action |
 |---|---|---|---|---|
-| 1 | Header | Orientation | Product name (`PUBLIC_APP_NAME`), anchors to sections, language switch | Join the waitlist |
-| 2 | Hero | Say what the product is in one look | Build good habits and quit bad ones, measured honestly; works on phone and desktop; works offline | Join the waitlist |
-| 3 | Problem | Make the visitor recognize the pain | Streaks that die on one bad day, plans in the calendar disconnected from what was done, apps that need a connection to log | Scroll |
-| 4 | How it works | Explain the model in three or four steps | Create categories and habits (or import a CSV); set a minimum and a target; log or run a focus session; watch streaks, milestones and the weekly report | Join the waitlist |
-| 5 | Positive and negative habits | Show both modes | Minimum and target for habits to build; clean days and relapses for habits to quit; archive after 30 compliant periods | None |
-| 6 | Calendar and focus sessions | Present the differentiator | Read-only Google Calendar link, sessions attached to the block in progress, only real focus minutes count, planned versus logged | Join the waitlist |
-| 7 | Dashboard and weekly report | Show measurement | Indicators, charts, heatmap, weekly report against each minimum, week header | None |
-| 8 | Offline | Remove the connectivity objection | Logging and sessions work without a connection and sync later | None |
-| 9 | Gentle gamification | Motivation without pressure | Coins for compliance, streak freeze, milestones at 7 to 365 days; no leaderboards | None |
-| 10 | Privacy and security | Remove the trust objection | Data isolated per account, calendar read-only and revocable, export and delete anytime, Law 1581 and GDPR-ready; link to the privacy policy | Read policy |
-| 11 | Install | Explain the PWA | How it installs on Android, desktop and iOS once available; the iOS notification limits stated plainly | None |
-| 12 | FAQ | Answer the rest | When it opens (waitlist), languages, devices, iOS limits, which calendars, import, data deletion. No pricing questions | None |
-| 13 | Waitlist | Capture interest | The waitlist form (below) | Submit |
-| 14 | Contact | Offer a human channel | WhatsApp link with the prefilled message, `SUPPORT_EMAIL` | Open WhatsApp |
-| 15 | Footer | Legal and contact | Legal pages, `SUPPORT_EMAIL`, WhatsApp, company name, language switch | None |
+| 1 | Header | | Logo, anchors (lg and up) or menu, language and theme switches | Join the waitlist |
+| 2 | Hero | | Plan versus done promise, phone and dashboard illustration with a short animation | Join the waitlist |
+| 3 | Problem | | Three pains: no idea if the week was met, streaks that die, apps split apart | None |
+| 4 | How it works | `como-funciona` / `how-it-works` | Habits with minimum and goal, optional calendar link, log and measure | None |
+| 5 | Benefits | `beneficios` / `benefits` | Minimum counts, focus sessions, planned versus done, build and quit habits, offline, streaks and coins, weekly report | Join the waitlist |
+| 6 | Differentiator | | Plan against reality, consistency heatmap | None |
+| 7 | Who it's for | | Freelancers, students, people starting or quitting a habit | None |
+| 8 | Founder | `por-que-kairo` / `why-kairo` | Founder story, quote, `whoami` card with the portfolio link; photo pending (striped placeholder) | View portfolio |
+| 9 | What's next | `lo-que-viene` / `whats-next` | Projects and tasks linked to calendar blocks, labeled coming soon | I want early access |
+| 10 | Waitlist | | Early access and launch price | Join the waitlist |
+| 11 | FAQ | `preguntas` / `faq` | Price, calendar, devices, offline, data, languages | None |
+| 12 | Closing | | Start with the minimum | Join the waitlist |
+| 13 | Footer | | Product, company and contact columns, legal links, cookie preferences, language and theme | Join the waitlist |
 
-Floating on every page (home, legal pages, 404): a WhatsApp button with the
-prefilled message in the page's language.
-
-## Waitlist form
-
-| Field | Required | Notes |
-|---|---|---|
-| Name | Yes | Plain text |
-| Email | Yes | Trimmed and lowercased on the server |
-| Consent | Yes | Checkbox linking the privacy policy and the Habeas Data authorization |
-| Honeypot | Hidden | Spam control, never shown |
-
-- One submission per email: a repeated email answers success without a new
-  record (no enumeration of who is on the list).
-- Success and error messages in both languages; no em dash.
-- Storage and server function: `architecture.md`, "Waitlist".
+Fixed at the bottom: the cookie banner on the first visit (only when
+analytics is configured) and, under 768px, a waitlist bar that appears once
+the hero CTA scrolls out of view.
 
 ## Legal pages
 
 | Page | Goal | Source |
 |---|---|---|
 | Privacy policy | Data processing policy with the content Decree 1377 of 2013 requires, GDPR-ready, covering the app and the waitlist | Standard template adapted to `kairo-docs/docs/privacy/privacy-requirements.md` |
-| Habeas Data authorization | The authorization text shown in the waitlist form and at app registration, including the separate sensitive data consent of the app | Standard template |
+| Habeas Data (personal data processing policy) | Controller, purposes, rights, inquiry and claim procedure (Law 1581, arts. 14 and 15), validity; the NIT and the effective date are pending and render as placeholders | Owner's design, pending legal review |
 | Terms of service | Conditions of use | Standard template |
 | 404 | Recover lost visitors | None |
 

@@ -1,10 +1,9 @@
 # Landing architecture
 
-Last updated: 09-11-2026
+Last updated: 10-11-2026
 
 The landing reuses the stack and structure of the TerraCore landing
-(`terracore-page`), adapted to Kairo. Nothing exists yet, and nothing is built
-until the owner delivers the visual design.
+(`terracore-page`), adapted to Kairo and built from the owner's design.
 
 ## Stack
 
@@ -12,102 +11,81 @@ until the owner delivers the visual design.
 |---|---|---|
 | Framework | Astro, `output: 'static'`, `trailingSlash: 'always'` | Pre-rendered at build time, no adapter, no `prerender = false` route |
 | UI | No UI framework | Interactivity is vanilla JavaScript in Astro `<script>` blocks, driven by `data-*` attributes |
-| Styling | Tailwind CSS v3 through `postcss.config.mjs` | Design tokens as CSS custom properties in `src/styles/globals.css`; components use tokens, never raw values |
-| Icons | astro-icon with Iconify JSON sets | |
+| Styling | Scoped CSS in each component, no Tailwind | Design tokens (light and dark) as CSS custom properties in `src/styles/tokens.css`; the CSS mirrors the design declarations one to one, which utility classes could not do readably. Sizes are fluid against the page container (`cqi` units on `.k-page`) |
+| Icons | Local Lucide geometry in `src/utils/icons.ts`, rendered by the `Icon` atom | Same shapes and 1.75 stroke as the design, no icon dependency |
 | SEO | `@astrojs/sitemap`, JSON-LD, `public/robots.txt`, `public/llms.txt` | `docs/seo.md` |
-| Fonts | Self-hosted `woff2` in `public/fonts/` | No font CDN, fewer origins in the CSP |
+| Fonts | Self-hosted `woff2` in `public/fonts/` (Inter 400/500/600, Plus Jakarta Sans 600/700, JetBrains Mono 500; latin and latin-ext, from Fontsource) | No font CDN, fewer origins in the CSP |
 | Language | TypeScript strict | `astro check` as typecheck |
 | Package manager | pnpm, `packageManager` field; Node pinned in `.nvmrc` and `engines` | |
 | Tests | Vitest for typed content and helpers; Playwright E2E against the built `dist/` | |
 | Quality | ESLint, Prettier, Lighthouse CI | |
-| Hosting | Vercel, static plus Vercel Functions in `api/`; security headers and CSP in `vercel.json` | `main` to production (`kairo.co`), `stg` to a preview environment |
+| Hosting | Vercel, static only; security headers and CSP in `vercel.json` | `main` to production (`kairo.co`), `stg` to a preview environment |
 
-## Planned layout
+## Layout
 
 ```
 src/
   components/
-    atoms/        # smallest reusable pieces
-    molecules/    # small compositions (brand, chips)
-    organisms/    # page sections (see docs/content-structure.md), header, footer
-    templates/    # LandingTemplate assembling the sections in order
-  layouts/        # BaseLayout (head, metadata, skip link, header, footer), LegalLayout
-  pages/
-    es/           # index, privacidad, habeas-data, terminos, 404
-    en/           # index, privacy, habeas-data, terms, 404
-    index.astro   # language redirect (docs/i18n.md)
-  content/        # typed content per locale (es.ts, en.ts): one source per section
-  scripts/        # vanilla JS modules (reveal on scroll, FAQ accordion, nav toggle)
-  styles/         # globals.css with tokens and Tailwind directives
-  utils/          # constants (PUBLIC_APP_NAME, WHATSAPP_NUMBER, waLink()), helpers
-public/           # fonts, icons, og image, robots.txt, llms.txt, site.webmanifest
-api/              # Vercel Functions: waitlist.ts
+    atoms/        # Icon, BrandMark, ButtonLink, Chip, IconTile, Section, SectionTitle, Switch...
+    molecules/    # Logo, LangSwitch, ThemeToggle, cards, product demos, FAQ item, legal TOC...
+    organisms/    # SiteHeader, Hero, one per landing section, SiteFooter, CookieConsent, LegalArticle
+    templates/    # LandingTemplate, LegalTemplate, NotFoundTemplate
+  layouts/        # BaseLayout (head, metadata, alternates, JSON-LD, skip link, theme bootstrap)
+  pages/          # index, privacidad, terminos, habeas-data, 404; en/ index, privacy, terms, data-protection
+  content/        # typed copy per locale (es.ts, en.ts, types.ts): one source per section
+  scripts/        # vanilla TS: theme, menu, FAQ, cookie consent, GA4, sticky bar, TOC, click events
+  styles/         # tokens.css, fonts.css, global.css
+  utils/          # constants (APP_NAME, WAITLIST_URL, waLink()...), routes, icons, heatmap
+public/           # fonts, favicons, theme-init.js, robots.txt, llms.txt, site.webmanifest
 e2e/              # Playwright specs
 ```
 
 Import aliases (`@atoms`, `@molecules`, `@organisms`, `@templates`,
-`@layouts`, `@content`, `@utils`) enforce the atomic design layers, as in the
-reference landing.
+`@layouts`, `@content`, `@scripts`, `@styles`, `@utils`) enforce the atomic
+design layers, as in the reference landing.
 
 ## Data and calls
 
 - The landing never calls the Kairo API and has no database of its own.
-- **Waitlist.** The form posts JSON with `fetch()` to `/api/waitlist`, a Vercel
-  Function in the repo-root `api/` folder (no Astro adapter, the same pattern
-  as the lead form of the other Lúmina W landings). The function:
-  - requires `name`, `email` and `consent: true`; trims and lowercases the
-    email and validates its format; checks the honeypot again;
-  - sets `product = 'kairo'`, `consent_at` (server time), `source` (page path),
-    `locale` and `user_agent` itself; never stores the IP;
-  - inserts into `public.leads`, the table shared by the Lúmina W landings in
-    the production Supabase project, with the service role key that lives only
-    in Vercel's server-side variables; `UNIQUE (product, email)` turns a
-    repeated email into a success answer without a new row;
-  - stores only when `VERCEL_ENV` is `production`; previews and local runs
-    validate and answer 503 `storage_disabled`;
-  - optionally notifies `SUPPORT_EMAIL` through Brevo; a failed email never
-    loses a stored entry.
-- **Shared table change pending.** `public.leads` accepts only the products
-  listed in its `leads_product_check` constraint (`terracore`, `okroot`,
-  `luminaw`). Adding `kairo` means changing `supabase/leads.sql`, which is
-  byte-identical in `terracore-page`, `okroot-page` and `luminaw-page`, in all
-  of them plus `kairo-page` in one task, and applying it by hand in Supabase.
-  That happens when the landing is built.
+- **Waitlist.** Every CTA links to an external Google Form
+  (`PUBLIC_WAITLIST_URL`) that opens in a new tab, as the owner's design
+  defines. The landing has no form, no Vercel Function and no database, so it
+  stores no personal data; the form owner (Lúmina W) holds the entries.
+- **Analytics.** GA4 (`PUBLIC_ANALYTICS_ID`) loads only after the visitor
+  accepts analytics cookies in the banner or the preferences panel; the
+  choice is stored in `localStorage` (`kairo-consent`), never in a cookie.
+  Events: `waitlist_click`, `founder_portfolio_click`, `contact_click`,
+  `language_change`, `theme_change`, `cookies_*`, `faq_open`. Without an id
+  there is no banner and no tracking.
 - **WhatsApp.** Plain links to `https://wa.me/<CONTACT_WHATSAPP>?text=<message>`
-  built from one constant (`WHATSAPP_NUMBER`, `waLink()`), with the prefilled
-  message of `kairo-docs/docs/VARIABLES.md`. No data leaves the page.
+  built from one constant (`WHATSAPP_NUMBER`, `waLink()`), in the footer, with
+  the localized prefilled message of the design. No data leaves the page.
 
 ## Environment variables
 
-Build time, public (bundled):
+Build time (bundled into the static site):
 
 | Variable | Description |
 |---|---|
 | `PUBLIC_APP_NAME` | Product name; the single place for it in the landing |
 | `PUBLIC_SITE_URL` | Canonical site URL (`https://kairo.co`), used by Astro `site` and the sitemap |
-| `PUBLIC_SUPPORT_EMAIL` | Support and privacy mailbox shown on legal pages (`contact@luminaw.co` for now) |
+| `PUBLIC_SUPPORT_EMAIL` | Support and privacy mailbox shown in the footer and legal pages (`contact@luminaw.co`) |
+| `PUBLIC_WAITLIST_URL` | External waitlist form opened by every CTA |
+| `PUBLIC_ANALYTICS_ID` | Optional GA4 measurement id; empty disables analytics and the cookie banner |
 | `CONTACT_WHATSAPP` | Lúmina W WhatsApp, digits only with the country code; feeds `WHATSAPP_NUMBER` and `waLink()` |
-| `PUBLIC_ANALYTICS_ID` | Optional analytics id; empty disables analytics; requires consent (`docs/seo.md`) |
 
-Server only (Vercel Functions, never `PUBLIC_*`):
-
-| Variable | Description |
-|---|---|
-| `SUPABASE_URL` | Shared production Supabase project; Production environment only |
-| `SUPABASE_SERVICE_ROLE_KEY` | Service role key for `public.leads`; Production only; sensitive |
-| `BREVO_API_KEY` | Optional notification of new waitlist entries |
-| `CONTACT_TO` | Inbox for the notification (`SUPPORT_EMAIL`) |
-| `CONTACT_FROM` | Brevo-verified sender on `kairo.co` |
-
-`.env.example` lists these names with placeholder values once the project
-exists.
+Every variable has the production value as its fallback in
+`src/utils/constants.ts`; `.env.example` lists them.
 
 ## Security
 
-- Strict CSP: `default-src 'self'`, `form-action 'self'` (the waitlist posts
-  to its own `/api/waitlist`), no inline scripts except hashed Astro
-  output, `connect-src 'self'` plus analytics if enabled, `frame-ancestors
-  'none'`; HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy`.
+- Strict CSP: `default-src 'self'`, `script-src 'self'` plus Google Tag
+  Manager, `style-src 'self'`, `connect-src` and `img-src` limited to the GA
+  origins, `form-action 'self'`, `frame-ancestors 'none'`; HSTS, `nosniff`,
+  `Referrer-Policy`, `Permissions-Policy`. No inline script or style: Astro
+  emits external CSS and JS (`inlineStylesheets: 'never'`,
+  `assetsInlineLimit: 0`) and the theme bootstrap is `public/theme-init.js`.
+  A unit test fails if `unsafe-inline` appears.
 - Every new external origin updates the CSP in the same PR.
 - gitleaks and `pnpm audit` in CI through the shared workflows.
 
@@ -115,5 +93,6 @@ exists.
 
 - No em dash in any rendered string.
 - Only MVP features are presented as available.
-- The layout file with inline scripts may need a Prettier exclusion, as in the
-  reference landing; document it in `CLAUDE.md` when it happens.
+- Markdown and the shared flow files (`.github/`, `.claude/`,
+  `.commitlintrc.json`) are excluded from Prettier so they stay byte-identical
+  across repos.
