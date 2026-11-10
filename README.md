@@ -3,24 +3,23 @@
 Public landing page of **Kairo**, the habit tracking PWA by
 Lúmina W.
 
-Last updated: 09-11-2026
+Last updated: 10-11-2026
 
-**Status: Documentation phase, no application code yet.** No Astro project,
-page, component or style exists in this repository. The documentation below
-describes what will be built, MVP only. The build starts when the owner
-delivers the visual design.
+**Status: build phase.** The landing (home, privacy, terms, Habeas Data and
+404, in Spanish and English) is built from the owner's design. Commands are
+in [`CLAUDE.md`](CLAUDE.md).
 
 ## Role within Kairo
 
-- Explains the product, answers objections (offline, calendar, privacy, iOS
-  limits) and collects a waitlist; the app is not open to the public yet.
+- Explains the product, answers objections (offline, calendar, privacy) and
+  sends visitors to the waitlist form; the app is not open to the public yet.
 - Offers a WhatsApp contact with Lúmina W with a prefilled message.
-- No pricing until the owner decides it.
+- No concrete prices: the copy only mentions a special launch price for the
+  waitlist.
 - Hosts the legal pages: privacy policy and Habeas Data authorization (Law
   1581 of 2012, GDPR-ready) and terms of service, in Spanish and English.
-- Never calls the Kairo API. The only personal data it handles is the waitlist
-  entry (name, email, consent), stored by a Vercel Function in the shared
-  Lúmina W leads table.
+- Never calls the Kairo API and stores no personal data: the waitlist is an
+  external Google Form and analytics (GA4) only loads after cookie consent.
 
 ## Stack
 
@@ -29,13 +28,15 @@ Same stack as the TerraCore landing (`terracore-page`), by decision:
 | Layer | Choice |
 |---|---|
 | Framework | Astro, `static` output, no UI framework, no adapter |
-| Styling | Tailwind CSS v3 through PostCSS, design tokens as CSS custom properties |
-| Icons | astro-icon with Iconify sets |
+| Components | Atomic design: atoms, molecules, organisms, templates |
+| Styling | Scoped CSS per component on design tokens (`src/styles/tokens.css`) |
+| Icons | Local Lucide geometry in `src/utils/icons.ts` |
+| Fonts | Inter, Plus Jakarta Sans, JetBrains Mono, self-hosted in `public/fonts/` |
 | SEO | `@astrojs/sitemap`, JSON-LD, `robots.txt`, `llms.txt` |
 | Language | TypeScript |
 | Package manager | pnpm, Node version pinned in `.nvmrc` and `engines` |
 | Tests | Vitest (unit), Playwright (E2E), Lighthouse CI |
-| Hosting | Vercel, static build plus a Vercel Function for the waitlist, security headers and CSP in `vercel.json` |
+| Hosting | Vercel, static build, security headers and CSP in `vercel.json` |
 
 ## Documentation
 

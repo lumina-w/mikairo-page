@@ -1,6 +1,6 @@
 # SEO
 
-Last updated: 09-11-2026
+Last updated: 10-11-2026
 
 ## Metadata
 
@@ -8,16 +8,15 @@ Last updated: 09-11-2026
   content modules.
 - Canonical URL from `PUBLIC_SITE_URL` with the trailing slash convention.
 - `hreflang` alternates for `es` and `en` plus `x-default` pointing at the
-  language redirect (`docs/i18n.md`).
-- Open Graph and Twitter card tags with a 1200x630 image per locale.
+  Spanish page, in the head and in the sitemap.
+- Open Graph and Twitter card tags (summary card; no 1200x630 image yet).
 - `lang` attribute per page; `theme-color`; favicons and `site.webmanifest`.
 
 ## Structured data (JSON-LD)
 
 - `Organization` for `COMPANY_NAME` on every page.
-- `SoftwareApplication` (category health and fitness or productivity,
-  operating system "Web", no `offers` until pricing is decided) on the home
-  page.
+- `SoftwareApplication` (category lifestyle, operating system "Web", no
+  `offers` until pricing is decided) on the home page.
 - `FAQPage` built from the same data as the visible FAQ.
 - `BreadcrumbList` on legal pages.
 
@@ -52,7 +51,9 @@ explicit sizes), no client framework, minimal JavaScript.
 
 ## Analytics
 
-- Optional (`PUBLIC_ANALYTICS_ID` empty disables it).
-- Only a privacy-respecting provider, loaded after consent where the privacy
-  policy requires it, listed in the CSP.
-- No analytics on legal pages beyond what the consent allows.
+- Google Analytics 4, as the owner's design defines; optional
+  (`PUBLIC_ANALYTICS_ID` empty disables it and hides the cookie banner).
+- Loaded only after consent from the cookie banner or the preferences panel;
+  withdrawing consent stops it and deletes the `_ga` cookies. Its origins are
+  in the CSP.
+- Events and their parameters: `docs/architecture.md`, "Data and calls".
