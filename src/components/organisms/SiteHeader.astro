@@ -6,7 +6,7 @@ import type { SiteContent } from '@content/types';
 import LangSwitch from '@molecules/LangSwitch.astro';
 import Logo from '@molecules/Logo.astro';
 import ThemeToggle from '@molecules/ThemeToggle.astro';
-import { WAITLIST_URL } from '@utils/constants';
+import { APP_URL } from '@utils/constants';
 import type { Locale } from '@utils/routes';
 
 /**
@@ -24,7 +24,6 @@ interface Props {
 
 const { site, locale, homeHref, langHrefs, nav = [], variant = 'landing' } = Astro.props;
 const isLanding = variant === 'landing';
-const ctaLocation = isLanding ? 'header' : 'legal_header';
 ---
 
 <header class:list={['header', `header--${variant}`]}>
@@ -45,9 +44,11 @@ const ctaLocation = isLanding ? 'header' : 'legal_header';
     <div class="theme">
       <ThemeToggle toDark={site.toDark} toLight={site.toLight} location="header" />
     </div>
-    <ButtonLink href={WAITLIST_URL} size="compact" ariaLabel={site.ctaAria} cta={ctaLocation} class="cta">
-      {site.cta}
-    </ButtonLink>
+    {APP_URL && (
+      <ButtonLink href={`${APP_URL}/login`} size="compact" ariaLabel={site.loginAria} external={false} class="cta">
+        {site.login}
+      </ButtonLink>
+    )}
     {
       isLanding && (
         <button
@@ -91,9 +92,11 @@ const ctaLocation = isLanding ? 'header' : 'legal_header';
             <Switch />
           </button>
         </div>
-        <ButtonLink href={WAITLIST_URL} size="block" ariaLabel={site.ctaAria} cta="menu" class="menu-cta">
-          {site.cta}
-        </ButtonLink>
+        {APP_URL && (
+          <ButtonLink href={`${APP_URL}/login`} size="block" ariaLabel={site.loginAria} external={false} class="menu-cta">
+            {site.login}
+          </ButtonLink>
+        )}
       </div>
     )
   }

@@ -5,6 +5,8 @@ export const site: SiteContent = {
   locale: 'es',
   cta: 'Únete a la lista de espera',
   ctaAria: 'Únete a la lista de espera (abre un formulario en una pestaña nueva)',
+  login: 'Iniciar sesión',
+  loginAria: 'Iniciar sesión en Kairo',
   skipToContent: 'Saltar al contenido',
   home: `${A}, inicio`,
   langLabel: 'Idioma',

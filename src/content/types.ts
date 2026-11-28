@@ -15,6 +15,8 @@ export interface SiteContent {
   locale: Locale;
   cta: string;
   ctaAria: string;
+  login: string;
+  loginAria: string;
   skipToContent: string;
   home: string;
   langLabel: string;
