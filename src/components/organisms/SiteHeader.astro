@@ -44,11 +44,13 @@ const isLanding = variant === 'landing';
     <div class="theme">
       <ThemeToggle toDark={site.toDark} toLight={site.toLight} location="header" />
     </div>
-    {APP_URL && (
-      <ButtonLink href={`${APP_URL}/login`} size="compact" ariaLabel={site.loginAria} external={false} class="cta">
-        {site.login}
-      </ButtonLink>
-    )}
+    {
+      APP_URL && (
+        <ButtonLink href={`${APP_URL}/login`} size="compact" ariaLabel={site.loginAria} external={false} class="cta">
+          {site.login}
+        </ButtonLink>
+      )
+    }
     {
       isLanding && (
         <button
@@ -93,7 +95,13 @@ const isLanding = variant === 'landing';
           </button>
         </div>
         {APP_URL && (
-          <ButtonLink href={`${APP_URL}/login`} size="block" ariaLabel={site.loginAria} external={false} class="menu-cta">
+          <ButtonLink
+            href={`${APP_URL}/login`}
+            size="block"
+            ariaLabel={site.loginAria}
+            external={false}
+            class="menu-cta"
+          >
             {site.login}
           </ButtonLink>
         )}
