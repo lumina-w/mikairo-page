@@ -5,6 +5,8 @@ export const site: SiteContent = {
   locale: 'en',
   cta: 'Join the waitlist',
   ctaAria: 'Join the waitlist (opens a form in a new tab)',
+  login: 'Log in',
+  loginAria: 'Log in to Kairo',
   skipToContent: 'Skip to content',
   home: `${A}, home`,
   langLabel: 'Language',
