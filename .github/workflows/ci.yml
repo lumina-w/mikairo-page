@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   ci:
-    uses: lumina-w/agents/.github/workflows/shared-ci-astro.yml@da9ad5148f6a78b50906960b9e29e70fde9161af
+    uses: lumina-w/agents/.github/workflows/shared-ci-astro.yml@v4.16.0
     with:
       runner-label: '["self-hosted", "build", "lumina-w"]'
     secrets:
