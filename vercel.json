@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "node scripts/install-with-private-registry.mjs",
   "trailingSlash": true,
   "headers": [
     {

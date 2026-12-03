@@ -16,18 +16,22 @@ concurrency:
 
 jobs:
   ci:
-    uses: lumina-w/agents/.github/workflows/shared-ci-astro.yml@v4
+    uses: lumina-w/agents/.github/workflows/shared-ci-astro.yml@feat/github-packages-and-design-system
     with:
       runner-label: '["self-hosted", "build", "lumina-w"]'
+    secrets:
+      NPM_PACKAGES_TOKEN: ${{ secrets.NPM_PACKAGES_TOKEN }}
 
   # pnpm audit (high + critical only), blocking.
   audit:
-    uses: lumina-w/agents/.github/workflows/shared-security-audit-node.yml@v4
+    uses: lumina-w/agents/.github/workflows/shared-security-audit-node.yml@feat/github-packages-and-design-system
     with:
       runner-label: '["self-hosted", "build", "lumina-w"]'
       package-manager: pnpm
       node-version-file: .nvmrc
       blocking: true
+    secrets:
+      NPM_PACKAGES_TOKEN: ${{ secrets.NPM_PACKAGES_TOKEN }}
 
   gitleaks:
     uses: lumina-w/agents/.github/workflows/shared-gitleaks.yml@v4
