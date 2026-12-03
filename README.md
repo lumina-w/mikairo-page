@@ -14,8 +14,8 @@ in [`CLAUDE.md`](CLAUDE.md).
 - Explains the product, answers objections (offline, calendar, privacy) and
   sends visitors to the waitlist form; the app is not open to the public yet.
 - Offers a WhatsApp contact with Lúmina W with a prefilled message.
-- No concrete prices: the copy only mentions a special launch price for the
-  waitlist.
+- Public plan and pricing details are loaded from the public catalog at build
+  time, with a local fallback for development and preview builds.
 - Hosts the legal pages: privacy policy and Habeas Data authorization (Law
   1581 of 2012, GDPR-ready) and terms of service, in Spanish and English.
 - Never calls the Mikairo API from the browser and stores no personal data: the
