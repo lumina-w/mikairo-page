@@ -9,7 +9,9 @@
     "node": ">=22"
   },
   "scripts": {
+    "predev": "node scripts/sync-design-system-assets.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/sync-design-system-assets.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "preview:e2e": "serve dist -l 4321 --no-clipboard --no-port-switching",
@@ -23,6 +25,8 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@lumina-w/kairo-ui": "1.0.0",
+    "@lucide/astro": "1.70.0",
     "@astrojs/sitemap": "^3.7.4",
     "astro": "^7.1.6"
   },

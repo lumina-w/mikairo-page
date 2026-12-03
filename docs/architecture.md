@@ -1,6 +1,6 @@
 # Landing architecture
 
-Last updated: 10-11-2026
+Last updated: 03-12-2026
 
 The landing reuses the stack and structure of the TerraCore landing
 (`terracore-page`), adapted to Mikairo and built from the owner's design.
@@ -11,10 +11,10 @@ The landing reuses the stack and structure of the TerraCore landing
 |---|---|---|
 | Framework | Astro, `output: 'static'`, `trailingSlash: 'always'` | Pre-rendered at build time, no adapter, no `prerender = false` route |
 | UI | No UI framework | Interactivity is vanilla JavaScript in Astro `<script>` blocks, driven by `data-*` attributes |
-| Styling | Scoped CSS in each component, no Tailwind | Design tokens (light and dark) as CSS custom properties in `src/styles/tokens.css`; the CSS mirrors the design declarations one to one, which utility classes could not do readably. Sizes are fluid against the page container (`cqi` units on `.k-page`) |
-| Icons | Local Lucide geometry in `src/utils/icons.ts`, rendered by the `Icon` atom | Same shapes and 1.75 stroke as the design, no icon dependency |
+| Styling | Scoped CSS in each component, no Tailwind | Design tokens (light and dark) come from `@lumina-w/kairo-ui/tokens.css`; the package retains the `--k-*` compatibility aliases used by this landing. Sizes are fluid against the page container (`cqi` units on `.k-page`) |
+| Icons | `@lucide/astro`, rendered through the `Icon` atom | One imported Lucide icon family with a consistent 1.75 stroke. Product brand marks remain assets from `@lumina-w/kairo-ui`. |
 | SEO | `@astrojs/sitemap`, JSON-LD, `public/robots.txt`, `public/llms.txt` | `docs/seo.md` |
-| Fonts | Self-hosted `woff2` in `public/fonts/` (Inter 400/500/600, Plus Jakarta Sans 600/700, JetBrains Mono 500; latin and latin-ext, from Fontsource) | No font CDN, fewer origins in the CSP |
+| Fonts and brand assets | `@lumina-w/kairo-ui` | Self-hosted WOFF2 files, favicon, PWA icons, and light/dark isotypes come from the private design-system package. `scripts/sync-design-system-assets.mjs` synchronizes static manifest assets into `public/` before development and build. |
 | Language | TypeScript strict | `astro check` as typecheck |
 | Package manager | pnpm, `packageManager` field; Node pinned in `.nvmrc` and `engines` | |
 | Tests | Vitest for typed content and helpers; Playwright E2E against the built `dist/` | |

@@ -3,7 +3,7 @@
 Public landing page of **Mikairo**, the habit tracking PWA by
 Lúmina W.
 
-Last updated: 10-11-2026
+Last updated: 03-12-2026
 
 **Status: build phase.** The landing (home, privacy, terms, Habeas Data and
 404, in Spanish and English) is built from the owner's design. Commands are
@@ -29,9 +29,9 @@ Same stack as the TerraCore landing (`terracore-page`), by decision:
 |---|---|
 | Framework | Astro, `static` output, no UI framework, no adapter |
 | Components | Atomic design: atoms, molecules, organisms, templates |
-| Styling | Scoped CSS per component on design tokens (`src/styles/tokens.css`) |
-| Icons | Local Lucide geometry in `src/utils/icons.ts` |
-| Fonts | Inter, Plus Jakarta Sans, JetBrains Mono, self-hosted in `public/fonts/` |
+| Styling | Scoped CSS per component on tokens from `@lumina-w/kairo-ui` |
+| Icons | `@lucide/astro` components through the `Icon` atom |
+| Fonts and brand assets | Self-hosted in the private `@lumina-w/kairo-ui` package |
 | SEO | `@astrojs/sitemap`, JSON-LD, `robots.txt`, `llms.txt` |
 | Language | TypeScript |
 | Package manager | pnpm, Node version pinned in `.nvmrc` and `engines` |
@@ -56,6 +56,11 @@ Landing-specific documents only. Everything product-wide is in
 Product-wide values (name, domains, contact, WhatsApp): `mikairo-docs/docs/VARIABLES.md`.
 
 ## Working here
+
+The design-system package is private. Local installs and the Vercel install
+environment need a trusted npm configuration with GitHub Packages access;
+the token must have `read:packages`. `.npmrc` maps the `@lumina-w` scope to
+GitHub Packages. Do not put credentials in the repository-level `.npmrc`.
 
 - Agents: [`CLAUDE.md`](CLAUDE.md) and [`AGENTS.md`](AGENTS.md).
 - Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md).

@@ -1,5 +1,8 @@
 ---
 /** The Mikairo ring with the ember dot. */
+import kairoIsotype from '@lumina-w/kairo-ui/logo/kairo-isotype.svg?url';
+import kairoIsotypeDark from '@lumina-w/kairo-ui/logo/kairo-isotype-dark.svg?url';
+
 interface Props {
   size: 16 | 28 | 30;
   class?: string;
@@ -9,32 +12,35 @@ const { size, class: className } = Astro.props;
 const mini = size === 16;
 ---
 
-<svg
-  class:list={['mark', { 'mark--mini': mini }, className]}
-  width={size}
-  height={size}
-  viewBox="0 0 24 24"
-  aria-hidden="true"
-  focusable="false"
->
-  <circle class="ring" cx="12" cy="12" r="9" fill="none" transform="rotate(-53 12 12)"></circle>
-  <circle class="dot" cx="12" cy="3" r={mini ? 2.6 : 2.4}></circle>
-</svg>
+<>
+  <img
+    src={kairoIsotype}
+    width={size}
+    height={size}
+    alt=""
+    aria-hidden="true"
+    class:list={['mark', 'mark--light', { 'mark--mini': mini }, className]}
+  />
+  <img
+    src={kairoIsotypeDark}
+    width={size}
+    height={size}
+    alt=""
+    aria-hidden="true"
+    class:list={['mark', 'mark--dark', { 'mark--mini': mini }, className]}
+  />
+</>
 
 <style>
   .mark {
+    display: block;
     flex: none;
   }
-  .ring {
-    stroke: var(--k-primary);
-    stroke-width: 2.6;
-    stroke-dasharray: 45 56.55;
-    stroke-linecap: round;
+  :global([data-theme='dark']) .mark--light {
+    display: none;
   }
-  .mark--mini .ring {
-    stroke-width: 2.8;
-  }
-  .dot {
-    fill: var(--k-ember);
+  :global([data-theme='light']) .mark--dark,
+  :global(:root:not([data-theme])) .mark--dark {
+    display: none;
   }
 </style>

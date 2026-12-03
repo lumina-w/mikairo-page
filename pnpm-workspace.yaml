@@ -4,6 +4,26 @@
 # build all resolve the same policy-passing versions from the lockfile.
 # Value is in minutes (1440 = 24h).
 minimumReleaseAge: 1440
+# This exact first-party release is approved for immediate adoption in the
+# landing; future versions remain subject to the 24-hour delay.
+minimumReleaseAgeExclude:
+  - '@lumina-w/kairo-ui@1.0.0'
+
+# Keep this no-framework Astro consumer from pulling peers for component
+# packages it only uses for CSS and static assets.
+autoInstallPeers: false
+
+# The published package peers remain required for consumers of its React
+# exports, but are optional for this CSS and asset-only use in the landing.
+packageExtensions:
+  '@lumina-w/kairo-ui@1.0.0':
+    peerDependenciesMeta:
+      lucide-react:
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
 
 allowBuilds:
   esbuild: true
