@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   ci:
-    uses: lumina-w/agents/.github/workflows/shared-ci-astro.yml@feat/github-packages-and-design-system
+    uses: lumina-w/agents/.github/workflows/shared-ci-astro.yml@bf59a04c79a88059a4ad8db60cecfbf02245b47a
     with:
       runner-label: '["self-hosted", "build", "lumina-w"]'
     secrets:
@@ -24,7 +24,7 @@ jobs:
 
   # pnpm audit (high + critical only), blocking.
   audit:
-    uses: lumina-w/agents/.github/workflows/shared-security-audit-node.yml@feat/github-packages-and-design-system
+    uses: lumina-w/agents/.github/workflows/shared-security-audit-node.yml@bf59a04c79a88059a4ad8db60cecfbf02245b47a
     with:
       runner-label: '["self-hosted", "build", "lumina-w"]'
       package-manager: pnpm
