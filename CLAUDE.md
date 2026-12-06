@@ -5,6 +5,14 @@ Mikairo by Lúmina W. `AGENTS.md` carries the same rules in a
 generic form; the two never contradict each other. This file wins over
 `~/.claude/CLAUDE.md` where they overlap.
 
+## Lúmina W agent standard
+
+@.agents/agent-standard.md
+
+Byte-for-byte copy of `docs/agent-standard.md` in
+`lumina-w/engineering-standards` (`v0.19.4`). Not edited here. The rest of
+this file is specific to this repo and wins where they overlap.
+
 ## Status
 
 Build phase. The landing is built from the owner's design (home, privacy,

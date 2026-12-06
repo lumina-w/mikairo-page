@@ -4,6 +4,16 @@ Rules for any coding agent that edits `mikairo-page`. `CLAUDE.md` holds the
 same rules for Claude Code; if the two ever differ, `CLAUDE.md` wins and this
 file is fixed in the same change.
 
+## Lúmina W agent standard (mandatory)
+
+Every agent, on anyone's machine or in CI, follows
+[`.agents/agent-standard.md`](.agents/agent-standard.md): the Lúmina W agent
+standard (branches, commits, verification, collision checks, PRs, merge
+limits, docs, developing inside the container). It is a byte-for-byte copy of
+`docs/agent-standard.md` in `lumina-w/engineering-standards` (`v0.19.4`):
+never edit it here; change it there and recopy it. This file and `CLAUDE.md`
+add only what is specific to this repo and win where they overlap.
+
 ## Scope
 
 The static Astro landing of Mikairo. Status: build phase, built from the
