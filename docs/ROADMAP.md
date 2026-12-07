@@ -10,6 +10,14 @@ backlog of ideas, is
 this file only lists what changes in this repository and never adds items of
 its own.
 
+## Contents
+
+<!-- toc -->
+- [MVP (landing deliverables)](#mvp-landing-deliverables)
+- [Phase 2 and later](#phase-2-and-later)
+- [Future proposal: shared product catalog](#future-proposal-shared-product-catalog)
+<!-- tocstop -->
+
 ## MVP (landing deliverables)
 
 - [ ] Repository setup: `dev` and `stg`, branch protection, `@lumina-w/dev-standards`, CI callers (`shared-ci-astro.yml`, pnpm audit, gitleaks, Lighthouse, commitlint, PR title, base validation)

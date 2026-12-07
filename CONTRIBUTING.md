@@ -1,106 +1,150 @@
 # Contributing to mikairo-page
 
-This repository follows the Lúmina W standard shared by the TerraCore
-repositories: the git flow, commit format and PR rules come from
-`@lumina-w/dev-standards`, and CI checks run through the reusable workflows of
-`lumina-w/engineering-standards`. Full text of the flow: `.claude/shared-git-flow.md`.
+## Contents
 
-## Branches
+<!-- toc -->
+- [Before you start](#before-you-start)
+- [Setup](#setup)
+- [Branches and commits](#branches-and-commits)
+  - [Branch names](#branch-names)
+  - [Commit messages](#commit-messages)
+- [Making a change](#making-a-change)
+- [Checks a pull request needs](#checks-a-pull-request-needs)
+- [Review](#review)
+<!-- tocstop -->
 
-- Flow `dev -> stg -> main`. Every task starts from an up-to-date `dev` on a
-  branch named `<type>/<short-kebab-case-description>`, with type `feat`,
-  `fix`, `chore`, `refactor`, `docs`, `test` or `security`.
-- Nobody pushes to `dev`, `stg` or `main`. Promotion is PR-only, one stage at a
-  time: `dev -> stg` (daily, automatic) and `stg -> main` (by the owner, by
-  hand).
-- One branch and one PR per task.
+## Before you start
 
-## Commits
+Every contributor, person or AI agent, follows the
+[agent standard](/.agents/agent-standard.md) and the
+[git flow](/.claude/shared-git-flow.md) of this repository. They cover
+branches, commits, pull requests, verification and merging; this file only
+adds what is specific here.
 
-Conventional Commits, in English, scope mandatory, lowercase after the colon,
-no trailing period, at most 72 characters, no em dash:
+## Setup
 
-```
-<type>(<scope>): <imperative summary>
-```
+What a new contributor needs beyond the README's Getting started:
 
-- Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`,
-  `ci`, `chore`, `revert`.
-- Scopes: `api`, `ui`, `db`, `auth`, `ci`, `deploy`, `docs`, `config`,
-  `tests`, `security`, `deps`, `core`, `seo`, `a11y`, `billing`.
+- Local git hooks, once per clone (layer 1 git hooks and layer 2 Claude Code
+  adapters of `@lumina-w/dev-standards`; the symlinks are gitignored):
+  `bash <path to a dev-standards checkout>/setup.sh --manager=none`.
+- `.commitlintrc.json` extends `@lumina-w/dev-standards/commitlint`, the same
+  single line every Lúmina W repository carries.
+- Read the product documents listed in
+  [`AGENTS.md`, Read before acting](/AGENTS.md#read-before-acting): the landing
+  only presents what the MVP does.
 
-Typical scopes here: `ui`, `seo`, `a11y`, `security`, `tests`, `config`,
-`deps`, `docs`.
-`.commitlintrc.json` extends `@lumina-w/dev-standards/commitlint`, the same
-single line the TerraCore repositories carry.
+## Branches and commits
 
-## Pull requests
+The values below come from `rules/flow.json` (`branch_naming`) and
+`rules/commit-format.env` in `lumina-w/engineering-standards`, which the hooks
+and CI enforce. A test there keeps this table identical to them.
 
-- Base `dev`, not a draft when ready, title in the commit format above (the PR
-  is merged with a merge commit whose message carries the title).
-- Body in English with `## What`, `## Why`, `## Test plan` and
-  `## Not verified` (`.github/pull_request_template.md`). Tick only what was
-  actually run.
-- Merge into `dev` is automatic once the required checks are green
-  (`automerge-dev.yml`). Nobody merges into `dev` by hand.
+### Branch names
 
-## Review checklist
+Format: `<type>/<short-kebab-case-description>`, or
+`<type>/<TICKET-123>-<description>` with a ticket.
 
-- Scope: the change stays inside the MVP (`mikairo-docs/docs/product/mvp-scope.md`).
-- Claims: the page only presents what the MVP does
-  (`mikairo-docs/docs/product/mvp-scope.md`).
+| Type | Use it for |
+|---|---|
+| `feature` | A new capability (`feat` is accepted too) |
+| `fix` | A bug fix |
+| `chore` | Maintenance with no behaviour change |
+| `refactor` | Restructuring code without changing behaviour |
+| `docs` | Documentation only |
+| `test` | Tests only |
+| `security` | A security fix or hardening |
+
+- One task, one branch, one pull request.
+- Never a `claude/` prefix or any tool's auto-generated name.
+- Exempt: `renovate/*` and `dependabot/*`, opened by bots.
+
+### Commit messages
+
+Format: `<type>(<scope>): <imperative description>`
+
+| Rule | Value |
+|---|---|
+| Scope | Mandatory, from the list below |
+| Header length | 72 characters at most (a trailing ` (#<number>)` does not count) |
+| Description | Imperative, lowercase after `: `, no trailing period, no em dash |
+| Body | Optional: why the change exists, not what the diff does |
+| Breaking change | `!` after the scope and a `BREAKING CHANGE:` footer |
+
+| Type | Use it for |
+|---|---|
+| `feat` | A new feature |
+| `fix` | A bug fix |
+| `docs` | Documentation only |
+| `style` | Formatting with no logic change |
+| `refactor` | Code change that neither fixes nor adds |
+| `perf` | A performance improvement |
+| `test` | Adding or fixing tests |
+| `build` | Build system, packaging or dependency tooling |
+| `ci` | CI configuration and workflows |
+| `chore` | Maintenance that fits no other type |
+| `revert` | Reverting an earlier commit |
+
+| Scope | Area |
+|---|---|
+| `api` | API endpoints and contracts |
+| `ui` | User interface |
+| `db` | Database, models and migrations |
+| `auth` | Authentication and authorization |
+| `ci` | CI pipelines |
+| `deploy` | Deployment and infrastructure |
+| `docs` | Documentation |
+| `config` | Configuration and rules |
+| `tests` | Test suites and fixtures |
+| `security` | Security controls |
+| `deps` | Dependencies |
+| `core` | Core domain logic |
+| `seo` | Search engine optimization |
+| `a11y` | Accessibility |
+| `billing` | Billing and payments |
+| `release` | Versions and releases |
+
+Examples: `feat(auth): add password reset endpoint`,
+`fix(ui): keep the toast above open dialogs`.
+
+The pull request title uses the same format; it becomes the merge commit's
+message.
+
+## Making a change
+
+1. Branch from `dev`, named as above.
+2. Make the change with its test, and update any doc it makes false.
+3. Commit in the format above.
+4. Run the checks below, then open the pull request into `dev`, with the
+   body of `.github/pull_request_template.md` (`## What`, `## Why`,
+   `## Test plan`, `## Not verified`; tick only what was actually run).
+
+The exact commands are in [`AGENTS.md`, Commands](/AGENTS.md#commands).
+Merging into `dev` is automatic once the required checks are green
+(`automerge-dev.yml`); nobody merges into `dev` by hand.
+
+## Checks a pull request needs
+
+| Check | What it verifies |
+|---|---|
+| `ci` | Format check, lint, typecheck, unit tests, build and E2E (`shared-ci-astro.yml`) |
+| `audit` | `pnpm audit`, high and critical findings block |
+| `gitleaks` | No secrets in the pull request's commits |
+| `docs / toc` | Tables of contents are up to date |
+| `docs / content` | Links, environment variables, commands, required files and README data |
+| Commit lint, PR title, base validation | The commit and PR title format and the `dev -> stg -> main` flow |
+
+## Review
+
+- Code owners come from `.github/CODEOWNERS`; a change to `.github/workflows/`
+  or `CODEOWNERS` waits for the owner's approval.
+- Scope: the change stays inside the MVP
+  (`mikairo-docs/docs/product/mvp-scope.md`) and the page only presents what
+  the MVP does.
 - CSP: any new external origin is added to `vercel.json` in the same PR.
-- Language: English in code and docs; page copy in `es` and `en`; no em
-  dash in any rendered string.
-- Safety: no secrets, no real configuration values, no TerraCore copy or assets.
+- Language: English in code and docs; page copy in `es` and `en`; no em dash
+  in any rendered string.
+- Safety: no secrets, no real configuration values, no TerraCore copy or
+  assets.
 - Traceability: `CHANGELOG.md` entry under "Unreleased";
   `.claude/CHECKPOINT.md` overwritten.
-
-## Definition of done
-
-Documentation phase: every item of the review checklist holds and internal
-links resolve. Build phase: `mikairo-docs/docs/quality/definition-of-done.md`,
-plus the landing commands (format check, lint, typecheck, unit tests, build,
-and E2E when markup or navigation changed) passing locally and in CI. The commands are
-placeholders in `CLAUDE.md` until the project exists.
-
-## Repository setup
-
-Done on 09-11-2026:
-
-- Branches `dev` and `stg` created from `main`.
-- The six shared flow callers (`automerge-dev.yml`, `commit-lint.yml`,
-  `pr-title.yml`, `validate-pr-base.yml`, `delete-merged-branches.yml`,
-  `promote-dev-to-stg.yml`) copied byte-identical from the other Lúmina W
-  repos, pinned to `lumina-w/engineering-standards@v0.14.0` and to `dev-standards-ref: v0.6.0`.
-- `ci.yml` with the gitleaks job, and `dependabot.yml` for GitHub Actions.
-- `.commitlintrc.json` extending `@lumina-w/dev-standards/commitlint` and
-  `.claude/shared-git-flow.md` copied from `@lumina-w/dev-standards`.
-
-Local hooks, once per clone (layer 1 git hooks and layer 2 Claude Code
-adapters of `@lumina-w/dev-standards`; the symlinks are gitignored):
-
-```sh
-bash <path to a dev-standards checkout>/setup.sh --manager=none
-```
-
-Pending, in GitHub settings (needs admin rights):
-
-1. Make `dev` the default branch, so Dependabot PRs and the scheduled
-   workflows (`promote-dev-to-stg.yml`, `delete-merged-branches.yml`) run from
-   it.
-2. Turn on "Allow auto-merge" and "Automatically delete head branches".
-3. Apply branch protection from `rules/flow.json` of `@lumina-w/dev-standards`
-   (by the `repo-sync` workflow of `lumina-w/engineering-standards`, or by hand).
-4. Secrets: `PROMOTE_TOKEN` (organization), `DEV_STANDARDS_DEPLOY_KEY` (a
-   read-only deploy key of `dev-standards`, in the Actions and Dependabot
-   stores), `GITLEAKS_LICENSE` (Actions and Dependabot stores).
-5. Give this repository access to the runner group `mikairo-build`
-   (`["self-hosted", "build", "mikairo"]`; `docs/runner-standard.md` in
-   `lumina-w/engineering-standards`).
-
-When the application code arrives:
-
-6. Add the CI callers of `shared-ci-astro.yml` (job `ci`), the pnpm audit
-   (`audit`) and Lighthouse with the Astro project, plus `npm` (pnpm) in
-   `dependabot.yml`; create the Vercel project.
