@@ -1,7 +1,7 @@
 name: CI
 
 # Thin caller. Logic in lumina-w/engineering-standards (shared-ci-astro.yml,
-# shared-security-audit-node.yml, shared-gitleaks.yml).
+# shared-security-audit-node.yml, shared-docs-check.yml, shared-gitleaks.yml).
 on:
   pull_request:
     branches: [main, stg, dev]
@@ -28,6 +28,16 @@ jobs:
       package-manager: pnpm
       node-version-file: .nvmrc
       blocking: true
+
+  # Documentation standard: tables of contents, links, env vars, commands,
+  # required files and README data. .agents/ is a verbatim copy whose links
+  # point into engineering-standards; the PR template becomes every PR body.
+  docs:
+    uses: lumina-w/engineering-standards/.github/workflows/shared-docs-check.yml@v1.10.0
+    with:
+      runner-label: ubuntu-latest
+      enforce: true
+      exclude: '^(\.agents/|\.github/pull_request_template\.md$)'
 
   gitleaks:
     uses: lumina-w/engineering-standards/.github/workflows/shared-gitleaks.yml@v1.10.0

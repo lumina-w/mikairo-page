@@ -1,37 +1,69 @@
-# Security policy
+# Security policy: mikairo-page
+
+## Contents
+
+<!-- toc -->
+- [Reporting a vulnerability](#reporting-a-vulnerability)
+- [Scope](#scope)
+- [Supported versions](#supported-versions)
+- [What to expect](#what-to-expect)
+- [Safe harbor](#safe-harbor)
+- [Principles](#principles)
+<!-- tocstop -->
 
 ## Reporting a vulnerability
 
-If you find a vulnerability in Mikairo, **do not open a public issue**.
+Report it privately through
+[GitHub private vulnerability reporting](https://github.com/lumina-w/mikairo-page/security/advisories/new).
+Do not open a public issue, pull request or discussion about it.
 
-Preferred channel: **GitHub Private Vulnerability Reporting**. In the
-**Security** tab of the repository, use "Report a vulnerability". This requires
-the option to be enabled in `Settings -> Code security -> Private vulnerability
-reporting`.
+Include what is affected, how to reproduce it and what an attacker could do
+with it. A working proof of concept helps; keep it to what is needed to show
+the problem.
 
-Alternative: write to `SUPPORT_EMAIL` (`contact@luminaw.co` for now, see
-`mikairo-docs/docs/VARIABLES.md`). Include a description and impact, steps to
-reproduce (a proof of concept if possible) and the affected commit or version.
+## Scope
 
-We acknowledge reports within a reasonable time and keep the reporter informed
-until the fix lands.
+In scope:
 
-## Scope of this repository
-
-A static landing on Vercel with an OS-backed waitlist (no server code
-yet). Areas of interest once it exists:
-
+- The code on the default branch of this repository.
+- The landing it serves: `https://mikairo.co` and `https://www-stg.mikairo.co`.
 - Script injection, open redirects or a CSP weakness.
 - The OS waitlist endpoint: injection, enumeration of registered emails, spam,
   bypass of the honeypot or the consent requirement.
 - Secrets or private values in the bundle or the git history.
 - Third-party scripts loaded without the consent the privacy policy requires.
 
+Out of scope:
+
+- Third-party services and libraries (report those to their maintainers).
+- Social engineering, physical attacks and denial of service.
+- Output of automated scanners without a working proof.
+
+## Supported versions
+
+Only what is deployed from the latest release is supported.
+
+## What to expect
+
+- Acknowledgement within 3 business days.
+- A first assessment, with severity and next steps, within 10 business days.
+- Fixes within the vulnerability targets of the Lúmina W Engineering
+  Standard, and a note in the advisory once released.
+
+Days and times are in Colombia time (`America/Bogota`, UTC-5).
+
+## Safe harbor
+
+Good-faith research that stays within the scope above, avoids privacy
+violations and service disruption, and is reported privately will not be
+pursued.
+
 ## Principles
 
-- Static output; the waitlist submits to OS, where the challenge is verified and the lead is stored.
+- Static output; the waitlist submits to Lúmina OS, where the challenge is
+  verified and the lead is stored.
 - Only `PUBLIC_*` variables reach the client; `.env` is never committed.
 - Security headers and a strict CSP in `vercel.json`.
-- Secret scanning and dependency audits in CI once code exists.
+- Secret scanning (gitleaks) and dependency audits (`pnpm audit`) in CI.
 
 Product-wide requirements: `mikairo-docs/docs/security/`.

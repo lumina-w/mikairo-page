@@ -7,6 +7,15 @@ the Lúmina W release standard (`docs/release-standard.md` in
 
 ## [Unreleased]
 
+### Changed
+
+- 07-12-2026: engineering-standards adoption (issue #107): `AGENTS.md`,
+  `CLAUDE.md`, `README.md`, `CONTRIBUTING.md` (with the "Branches and
+  commits" section of the template) and `SECURITY.md` follow the
+  documentation standard templates, `LICENSE` uses the proprietary template,
+  every Markdown file with two or more sections has a generated table of
+  contents, and `ci.yml` calls `shared-docs-check.yml` with `enforce: true`.
+
 ### Added
 
 - 10-11-2026: landing built from the owner's design with Astro and atomic
