@@ -28,7 +28,7 @@ overrides:
   'http-cache-semantics@<4.2.1': '>=4.2.1'
   # devalue (GHSA advisories: shared-memory serialization, quadratic strings,
   # stringifyAsync, sparse arrays), reaches us only through astro.
-  'devalue@<5.9.3': '>=5.9.3 <6'
+  'devalue@<5.9.3': '>=5.9.3 <7'
   # compression (DoS via memory), reaches us only through serve, the static
   # server of the E2E run. Drop once serve ships a patched release.
   'compression@<1.8.2': '>=1.8.2'
