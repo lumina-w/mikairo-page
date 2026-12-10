@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { acceptNoCookies, stubAnalytics } from './helpers';
+import { acceptNoCookies, stubAnalytics } from '@e2e/helpers';
 
-const WAITLIST = 'https://forms.gle/iwtG1UefpFyMf36N7';
+const WAITLIST = '/#lista-espera';
 
 test.beforeEach(async ({ page }) => {
   await stubAnalytics(page);
@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 
 test('Spanish home renders the hero and every section', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle(/Mikairo/);
+  await expect(page).toHaveTitle(/Mi Kairo/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'es-CO');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Tu calendario dice lo que planeas.');
   for (const id of ['como-funciona', 'beneficios', 'lo-que-viene', 'preguntas', 'por-que-kairo']) {
@@ -18,15 +18,57 @@ test('Spanish home renders the hero and every section', async ({ page }) => {
   }
 });
 
-test('every waitlist CTA opens the form in a new tab', async ({ page }) => {
+test('every waitlist CTA links to the landing form', async ({ page }) => {
   await page.goto('/');
-  const ctas = page.locator('a[data-cta]');
-  expect(await ctas.count()).toBeGreaterThanOrEqual(7);
+  const ctas = page.locator('a[data-cta]:not([data-cta^="pricing_"])');
+  expect(await ctas.count()).toBeGreaterThanOrEqual(5);
   for (const cta of await ctas.all()) {
     await expect(cta).toHaveAttribute('href', WAITLIST);
-    await expect(cta).toHaveAttribute('target', '_blank');
-    await expect(cta).toHaveAttribute('rel', /noopener/);
+    await expect(cta).not.toHaveAttribute('target', '_blank');
   }
+});
+
+test('waitlist collects the approved fields and is disabled without production configuration', async ({ page }) => {
+  await page.goto('/');
+  const form = page.locator('[data-lead-form]');
+  await expect(form.locator('[name="name"]')).toBeAttached();
+  await expect(form.locator('[name="email"]')).toHaveAttribute('required');
+  await expect(form.locator('[name="consent"]')).toHaveAttribute('required');
+  await expect(form.locator('[name="message"]')).not.toHaveAttribute('required');
+  await expect(form.getByRole('button')).toBeDisabled();
+});
+
+test('waitlist submits the common fields to the configured API', async ({ page }) => {
+  await page.goto('/');
+  const form = page.locator('[data-lead-form]');
+  await form.evaluate((element: HTMLFormElement) => {
+    element.dataset.endpoint = 'https://example.test/api/public/v1/leads/';
+    element.dataset.origin = location.origin;
+    const token = document.createElement('input');
+    token.name = 'cf-turnstile-response';
+    token.value = 'test';
+    element.append(token);
+    element.querySelector<HTMLButtonElement>('button')!.disabled = false;
+    window.fetch = async (_input, init) => {
+      element.dataset.sent = String(init?.body);
+      return new Response('{}', { status: 201 });
+    };
+  });
+  await form.locator('[name="name"]').fill('Example');
+  await form.locator('[name="email"]').fill('person@example.test');
+  await form.locator('[name="message"]').fill('Question');
+  await form.locator('[name="consent"]').check();
+  await form.getByRole('button').click();
+  await expect(form.locator('[data-lead-status]')).toHaveText('Tu solicitud fue enviada.');
+  const sent = JSON.parse((await form.getAttribute('data-sent')) ?? '{}');
+  expect(sent).toMatchObject({
+    name: 'Example',
+    email: 'person@example.test',
+    message: 'Question',
+    consent: true,
+    locale: 'es-CO',
+  });
+  expect(sent.submission_id).toBeTruthy();
 });
 
 test('language switch links to the equivalent page', async ({ page }) => {

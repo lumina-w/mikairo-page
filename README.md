@@ -1,7 +1,9 @@
-# mikairo-page
+# Mi Kairo Landing Page
 
-Public landing page of **Mikairo**, the habit tracking PWA by
-Lúmina W.
+Mi Kairo Landing Page: marketing site of the Mi Kairo habit tracker.
+
+Repository `mikairo-page`: the public landing page of **Mikairo**, the habit
+tracking PWA by Lúmina W.
 
 Last updated: 10-11-2026
 
@@ -18,8 +20,10 @@ in [`CLAUDE.md`](CLAUDE.md).
   waitlist.
 - Hosts the legal pages: privacy policy and Habeas Data authorization (Law
   1581 of 2012, GDPR-ready) and terms of service, in Spanish and English.
-- Never calls the Mikairo API and stores no personal data: the waitlist is an
-  external Google Form and analytics (GA4) only loads after cookie consent.
+- Never calls the Mikairo API from the browser and stores no personal data on the landing: the
+  waitlist submits directly to Lúmina OS, analytics (GA4) only loads after cookie
+  consent, and public catalog data (`/api/v1/public/*`) is fetched at build time
+  when `CATALOG_API_URL` is configured (falling back to local copy).
 
 ## Stack
 
@@ -49,7 +53,7 @@ Landing-specific documents only. Everything product-wide is in
 | [`docs/content-structure.md`](docs/content-structure.md) | Sections and the goal of each one (no final copy, no design) |
 | [`docs/seo.md`](docs/seo.md) | Metadata, structured data, sitemap, performance targets |
 | [`docs/i18n.md`](docs/i18n.md) | Localized routes and content |
-| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Landing part of the roadmap |
+| [`docs/roadmap.md`](docs/roadmap.md) | Landing part of the roadmap |
 | [`docs/checkpoints/`](docs/checkpoints/) | Landing part of each dated checkpoint |
 | [`docs/adr/`](docs/adr/) | Index of the ADRs that affect this repository |
 
@@ -61,3 +65,5 @@ Product-wide values (name, domains, contact, WhatsApp): `mikairo-docs/docs/VARIA
 - Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - Vulnerability reports: [`SECURITY.md`](SECURITY.md).
 - License: proprietary, all rights reserved ([`LICENSE`](LICENSE)).
+
+The waitlist needs `PUBLIC_LEAD_API_URL`, `PUBLIC_LEAD_SITE_ORIGIN`, `PUBLIC_TURNSTILE_SITE_KEY` and `PUBLIC_TURNSTILE_SCRIPT_URL` in Production. Local and Preview builds cannot submit.

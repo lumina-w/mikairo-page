@@ -4,6 +4,10 @@ Rules for any coding agent that edits `mikairo-page`. `CLAUDE.md` holds the
 same rules for Claude Code; if the two ever differ, `CLAUDE.md` wins and this
 file is fixed in the same change.
 
+The organization-wide agent standard applies too: `.agents/agent-standard.md`,
+a byte-for-byte copy from `lumina-w/engineering-standards` that is never
+edited here. This file's rules win where they are more specific.
+
 ## Scope
 
 The static Astro landing of Mikairo. Status: build phase, built from the
@@ -31,7 +35,7 @@ Read `mikairo-docs/docs/VARIABLES.md`, `mikairo-docs/docs/product/overview.md`,
 5. Product name from `PUBLIC_APP_NAME`, never hardcoded.
 6. Do not invent final copy or visual design; follow the owner's design and
    `docs/content-structure.md`, and ask for the rest. No concrete prices; the
-   conversion paths are the external waitlist form and the WhatsApp
+   conversion paths are the OS-backed waitlist form and the WhatsApp
    contact.
 7. Conventional Commits with a mandatory scope, branch
    `<type>/<short-kebab-case-description>` from `dev`, one PR per task into
